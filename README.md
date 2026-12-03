@@ -32,6 +32,7 @@ All milestones:
 | A5 | ![A5 Grid](screenshots/assignment-5/grid.jpeg) | ![A5 Empty category](screenshots/assignment-5/empty-category.jpeg) |
 
 Demo videos (30–60 s each) are linked in [demo-videos/README.md](demo-videos/README.md).
+The A3 "Category not found" demo (`/category/999`) is here: [Watch category-not-found demo](https://drive.google.com/file/d/1FpbI-XlrY-RO1vaDqIUDj606jCw7eUzt/view?usp=sharing).
 
 ## Navigation flow
 
