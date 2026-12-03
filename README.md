@@ -36,3 +36,16 @@ npx expo lint       # lint
   `onPress: (category: Category) => void`) with image, name and an accessible `Pressable`.
 - Home renders the grid with `categories.map` + `key={category.id}` in a 2-column
   `flexWrap` layout. Tapping a card shows an `Alert` with that category's name.
+
+### Assignment 3 — Stack + Tabs + dynamic category route (tag `assignment-3`)
+
+- Root `src/app/_layout.tsx` is a `Stack`; `(tabs)/_layout.tsx` keeps the Home / Explore tabs.
+- New dynamic route `src/app/category/[id].tsx` — one screen for every category.
+- Home uses `useRouter()` and pushes
+  `{ pathname: '/category/[id]', params: { id: category.id } }` instead of the A2 alert.
+- Category screen reads `id` with typed `useLocalSearchParams<{ id: string }>()` and looks it
+  up with `categories.find((item) => item.id === id)`.
+- Header title is `category?.name ?? 'Category'`; valid IDs show the name and a
+  "Products coming next" placeholder.
+- An invalid ID such as `/category/999` shows "Category not found" without crashing.
+  The Stack back button returns to Home.
