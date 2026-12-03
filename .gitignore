@@ -39,3 +39,14 @@ yarn-error.*
 # generated native folders
 /ios
 /android
+
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# Personal Claude configuration
+.claude/
+
+# Personal VS Code settings
+.vscode/settings.json
