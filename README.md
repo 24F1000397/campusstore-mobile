@@ -24,3 +24,15 @@ npx expo lint       # lint
 - Uncontrolled search `TextInput` with a descriptive placeholder.
 - `ScrollView` with the "Shop by Category" title and intro text.
 - All styles live in `StyleSheet.create`; every string is inside a `Text`.
+
+### Assignment 2 — Controlled search + reusable category grid (tag `assignment-2`)
+
+- Search box is now controlled: `searchQuery` state with `value` / `onChangeText`.
+- A **Clear** button appears only while the input is non-empty.
+- When `searchQuery.trim()` is non-empty, a "Searching for: ..." preview is shown
+  (data is not filtered yet).
+- New `src/data/categories.ts` exports the `Category` type and 5 campus categories.
+- New reusable `src/components/CategoryCard.tsx` (props: `category: Category`,
+  `onPress: (category: Category) => void`) with image, name and an accessible `Pressable`.
+- Home renders the grid with `categories.map` + `key={category.id}` in a 2-column
+  `flexWrap` layout. Tapping a card shows an `Alert` with that category's name.
