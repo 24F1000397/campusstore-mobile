@@ -15,21 +15,40 @@ npx expo lint       # lint
 
 ## Screenshots
 
-Final app (Assignment 5):
+### Assignment 1
 
-| Two-column product grid | Valid category with no products |
-| --- | --- |
-| ![Two-column product grid](screenshots/assignment-5/grid.jpeg) | ![Empty category](screenshots/assignment-5/empty-category.jpeg) |
+<p>
+  <img src="screenshots/assignment-1/home.jpeg" alt="Assignment 1 home" width="48%">
+  <img src="screenshots/assignment-1/explore.jpeg" alt="Assignment 1 Explore" width="48%">
+</p>
 
-All milestones:
+### Assignment 2
 
-| Assignment | Screenshot 1 | Screenshot 2 |
-| --- | --- | --- |
-| A1 | ![A1 Home](screenshots/assignment-1/home.jpeg) | ![A1 Explore](screenshots/assignment-1/explore.jpeg) |
-| A2 | ![A2 Search preview](screenshots/assignment-2/search-preview.jpeg) | ![A2 Category alert](screenshots/assignment-2/category-alert.jpeg) |
-| A3 | ![A3 Category screen](screenshots/assignment-3/category-screen.jpeg) | ![A3 Category not found](screenshots/assignment-3/category-not-found.png) |
-| A4 | ![A4 Products](screenshots/assignment-4/products.jpeg) | ![A4 ADD alert](screenshots/assignment-4/add-alert.jpeg) |
-| A5 | ![A5 Grid](screenshots/assignment-5/grid.jpeg) | ![A5 Empty category](screenshots/assignment-5/empty-category.jpeg) |
+<p>
+  <img src="screenshots/assignment-2/search-preview.jpeg" alt="Assignment 2 search preview" width="48%">
+  <img src="screenshots/assignment-2/category-alert.jpeg" alt="Assignment 2 category alert" width="48%">
+</p>
+
+### Assignment 3
+
+<p>
+  <img src="screenshots/assignment-3/category-screen.jpeg" alt="Assignment 3 category screen" width="48%">
+  <img src="screenshots/assignment-3/category-not-found.png" alt="Assignment 3 category not found" width="48%">
+</p>
+
+### Assignment 4
+
+<p>
+  <img src="screenshots/assignment-4/products.jpeg" alt="Assignment 4 products" width="48%">
+  <img src="screenshots/assignment-4/add-alert.jpeg" alt="Assignment 4 ADD alert" width="48%">
+</p>
+
+### Assignment 5
+
+<p>
+  <img src="screenshots/assignment-5/grid.jpeg" alt="Assignment 5 product grid" width="48%">
+  <img src="screenshots/assignment-5/empty-category.jpeg" alt="Assignment 5 empty category" width="48%">
+</p>
 
 Demo videos (30–60 s each) are linked in [demo-videos/README.md](demo-videos/README.md).
 The A3 "Category not found" demo (`/category/999`) is here: [Watch category-not-found demo](https://drive.google.com/file/d/1FpbI-XlrY-RO1vaDqIUDj606jCw7eUzt/view?usp=sharing).
