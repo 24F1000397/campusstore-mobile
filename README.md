@@ -15,9 +15,23 @@ npx expo lint       # lint
 
 ## Screenshots
 
-| Home | Category products |
+Final app (Assignment 5):
+
+| Two-column product grid | Valid category with no products |
 | --- | --- |
-| ![Home screen](docs/screenshots/home.png) | ![Category screen](docs/screenshots/category.png) |
+| ![Two-column product grid](screenshots/assignment-5/grid.jpeg) | ![Empty category](screenshots/assignment-5/empty-category.jpeg) |
+
+All milestones:
+
+| Assignment | Screenshot 1 | Screenshot 2 |
+| --- | --- | --- |
+| A1 | ![A1 Home](screenshots/assignment-1/home.jpeg) | ![A1 Explore](screenshots/assignment-1/explore.jpeg) |
+| A2 | ![A2 Search preview](screenshots/assignment-2/search-preview.jpeg) | ![A2 Category alert](screenshots/assignment-2/category-alert.jpeg) |
+| A3 | ![A3 Category screen](screenshots/assignment-3/category-screen.jpeg) | ![A3 Category not found](screenshots/assignment-3/category-not-found.png) |
+| A4 | ![A4 Products](screenshots/assignment-4/products.jpeg) | ![A4 ADD alert](screenshots/assignment-4/add-alert.jpeg) |
+| A5 | ![A5 Grid](screenshots/assignment-5/grid.jpeg) | ![A5 Empty category](screenshots/assignment-5/empty-category.jpeg) |
+
+Demo videos (30–60 s each) are linked in [demo-videos/README.md](demo-videos/README.md).
 
 ## Navigation flow
 
@@ -54,6 +68,10 @@ src/
   data/
     categories.ts        # Category type + 6 categories
     products.ts          # Product type + 14 products
+screenshots/
+  assignment-1/ … assignment-5/   # 2 screenshots per milestone
+demo-videos/
+  README.md              # links to the demo video of each milestone
 ```
 
 ## TypeScript models
