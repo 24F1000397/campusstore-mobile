@@ -13,6 +13,97 @@ npx tsc --noEmit    # typecheck
 npx expo lint       # lint
 ```
 
+## Screenshots
+
+| Home | Category products |
+| --- | --- |
+| ![Home screen](docs/screenshots/home.png) | ![Category screen](docs/screenshots/category.png) |
+
+## Navigation flow
+
+```
+Root Stack (src/app/_layout.tsx)
+├── (tabs)  ── Tabs (src/app/(tabs)/_layout.tsx)
+│   ├── Home     (index.tsx)    ── tap a CategoryCard ──┐
+│   └── Explore  (explore.tsx)                          │
+│                                                       ▼
+└── category/[id]  (src/app/category/[id].tsx)  router.push({ pathname: '/category/[id]', params: { id } })
+        ├── valid id with products  → 2-column FlatList of ProductCards (ADD → alert)
+        ├── valid id, no products   → ListEmptyComponent ("No products here yet")
+        └── unknown id (e.g. 999)   → "Category not found" view
+    Back (Stack header) → returns to Home with tabs
+```
+
+## Folder tree
+
+```
+src/
+  app/
+    _layout.tsx          # root Stack
+    +html.tsx            # web-only HTML shell
+    +not-found.tsx       # unmatched routes
+    (tabs)/
+      _layout.tsx        # Home / Explore tabs
+      index.tsx          # Home: header, search, category grid
+      explore.tsx        # Explore tab
+    category/
+      [id].tsx           # dynamic category screen (FlatList)
+  components/
+    CategoryCard.tsx     # reusable category card (onPress callback)
+    ProductCard.tsx      # reusable product card (onAdd callback)
+  data/
+    categories.ts        # Category type + 6 categories
+    products.ts          # Product type + 14 products
+```
+
+## TypeScript models
+
+```ts
+type Category = {
+  id: string;
+  name: string;
+  image: string;
+};
+
+type Product = {
+  id: string;
+  categoryId: string; // must match a Category.id
+  name: string;
+  price: number;      // numeric in data; "₹" is added in the UI
+  quantity: string;   // pack size, e.g. "750 ml"
+  image: string;
+};
+
+type CategoryCardProps = { category: Category; onPress: (category: Category) => void };
+type ProductCardProps = { product: Product; onAdd: (product: Product) => void };
+```
+
+## Test scenarios
+
+| # | Scenario | Steps | Expected result |
+| - | --- | --- | --- |
+| 1 | Home renders | Open the app | Header (name, tagline, location), search box, category grid visible |
+| 2 | Controlled search | Type `  pens ` | "Searching for: pens" preview appears (trimmed); **Clear** button visible |
+| 3 | Clear search | Tap **Clear** | Input empties, preview and Clear button disappear |
+| 4 | Whitespace only | Type spaces only | Clear button shows, no preview (trim is empty) |
+| 5 | Category routing | Tap each of the 6 cards | Opens `/category/<id>`; header title is that category's name |
+| 6 | Product filtering | Open Stationery | Only the 3 stationery products, 2 per row, header says "3 items available" |
+| 7 | No wrong items | Open Snacks, Study Gear, Bottles, Room Essentials | Each shows only its own products |
+| 8 | ADD alert | Tap **ADD** on "Insulated Steel Bottle" | Alert: "Insulated Steel Bottle can't be added yet — the cart is coming soon." |
+| 9 | Valid empty category | Open **Lab Essentials** (id 6) | "No products here yet" empty state (ListEmptyComponent) |
+| 10 | Invalid category | Open `/category/999` | Separate "Category not found" view, no crash |
+| 11 | Back navigation | Press Back on any category screen | Returns to Home; tabs still visible |
+| 12 | Tabs | Switch Home ↔ Explore | Both tabs work; search text on Home is kept |
+| 13 | Image fallback | Turn off internet, reload | Cards show a text placeholder instead of a blank image |
+
+Opening the invalid route (scenario 10):
+
+- Web: `npx expo start --web`, then go to `http://localhost:8081/category/999`
+- Android emulator: `adb shell am start -a android.intent.action.VIEW -d "exp://127.0.0.1:8081/--/category/999"`
+- iOS simulator: `xcrun simctl openurl booted "exp://127.0.0.1:8081/--/category/999"`
+
+> `Alert.alert` is a native dialog and does nothing on web. Test the alerts on a phone or emulator.
+
 ## Milestone change log
 
 ### Assignment 1 — Static home shell (tag `assignment-1`)
@@ -62,3 +153,18 @@ npx expo lint       # lint
   and renders the result with `ScrollView` + `map` (`key={product.id}`).
 - **ADD** shows a product-specific "Cart coming soon" `Alert`. There is no cart state.
 - Unknown category IDs still show "Category not found".
+
+### Assignment 5 — FlatList catalog + empty/invalid states + polish (tag `assignment-5`)
+
+- Category screen now uses a `FlatList` instead of `ScrollView` + `map`:
+  `data={categoryProducts}`, `renderItem={({ item }) => ...}`, `keyExtractor={(item) => item.id}`,
+  `numColumns={2}` and `columnWrapperStyle` for even 2-per-row cards.
+- `ListHeaderComponent` shows the category label, name and item count.
+- `ListEmptyComponent` explains that a **valid** category has no products yet. A sixth
+  category, **Lab Essentials** (id `6`), deliberately has no products so this can be tested.
+- An unknown ID returns a separate "Category not found" view (red badge), so the empty state and
+  the invalid state look different.
+- Polish: `CategoryCard` and `ProductCard` show a text placeholder if a remote image fails to load
+  (`onError` + `useState`, no extra library).
+- README now covers the navigation flow, folder tree, TypeScript models, test scenarios and screenshots.
+- ADD still only shows the product-specific alert. There is no cart.

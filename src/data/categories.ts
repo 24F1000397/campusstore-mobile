@@ -30,4 +30,10 @@ export const categories: Category[] = [
     name: 'Room Essentials',
     image: 'https://images.unsplash.com/photo-1522771739844-6a9f6d5f14af?w=400&q=80&fm=jpg',
   },
+  {
+    // Valid category with no products yet: used to test ListEmptyComponent.
+    id: '6',
+    name: 'Lab Essentials',
+    image: 'https://images.unsplash.com/photo-1532094349884-543bc11b234d?w=400&q=80&fm=jpg',
+  },
 ];
