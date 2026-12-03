@@ -49,3 +49,16 @@ npx expo lint       # lint
   "Products coming next" placeholder.
 - An invalid ID such as `/category/999` shows "Category not found" without crashing.
   The Stack back button returns to Home.
+
+### Assignment 4 — Typed products + filtering + reusable ProductCard (tag `assignment-4`)
+
+- New `src/data/products.ts` exports the `Product` type
+  (`id, categoryId, name, price: number, quantity, image`) and 14 campus products,
+  2–3 in each of the 5 categories. Every `categoryId` matches a real `Category.id`.
+- New reusable `src/components/ProductCard.tsx` (props: `product: Product`,
+  `onAdd: (product: Product) => void`): image, name (max 2 lines), pack size, `₹` price
+  and an **ADD** `Pressable`.
+- Category screen filters with `products.filter((product) => product.categoryId === id)`
+  and renders the result with `ScrollView` + `map` (`key={product.id}`).
+- **ADD** shows a product-specific "Cart coming soon" `Alert`. There is no cart state.
+- Unknown category IDs still show "Category not found".

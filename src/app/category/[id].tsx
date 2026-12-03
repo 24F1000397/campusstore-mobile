@@ -1,28 +1,36 @@
 import { Stack, useLocalSearchParams } from 'expo-router';
-import { StyleSheet, Text, View } from 'react-native';
+import { Alert, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
+import ProductCard from '../../components/ProductCard';
 import { categories } from '../../data/categories';
+import { products, type Product } from '../../data/products';
 
 export default function CategoryScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
   const category = categories.find((item) => item.id === id);
+  const categoryProducts = products.filter((product) => product.categoryId === id);
+
+  const handleAdd = (product: Product) => {
+    Alert.alert('Cart coming soon', `${product.name} can't be added yet — the cart is coming soon.`);
+  };
 
   return (
     <SafeAreaView style={styles.safeArea} edges={['bottom']}>
       <Stack.Screen options={{ title: category?.name ?? 'Category' }} />
 
       {category ? (
-        <View style={styles.content}>
+        <ScrollView contentContainerStyle={styles.content}>
           <Text style={styles.label}>Category #{category.id}</Text>
           <Text style={styles.title}>{category.name}</Text>
-          <View style={styles.placeholderCard}>
-            <Text style={styles.placeholderTitle}>Products coming next</Text>
-            <Text style={styles.placeholderText}>
-              {category.name} items will be listed here in the next update.
-            </Text>
-          </View>
-        </View>
+          <Text style={styles.count}>{categoryProducts.length} items available</Text>
+
+          {categoryProducts.map((product) => (
+            <View key={product.id} style={styles.cardWrapper}>
+              <ProductCard product={product} onAdd={handleAdd} />
+            </View>
+          ))}
+        </ScrollView>
       ) : (
         <View style={styles.centered}>
           <Text style={styles.notFoundTitle}>Category not found</Text>
@@ -56,24 +64,14 @@ const styles = StyleSheet.create({
     color: '#0F4C5C',
     marginTop: 4,
   },
-  placeholderCard: {
-    marginTop: 20,
-    padding: 18,
-    borderRadius: 16,
-    backgroundColor: '#FFFFFF',
-    borderWidth: 1,
-    borderColor: '#E3DED1',
-  },
-  placeholderTitle: {
-    fontSize: 17,
-    fontWeight: '700',
-    color: '#1F2933',
-  },
-  placeholderText: {
+  count: {
     fontSize: 14,
-    lineHeight: 20,
     color: '#4B5563',
     marginTop: 4,
+    marginBottom: 16,
+  },
+  cardWrapper: {
+    marginBottom: 14,
   },
   centered: {
     flex: 1,
